@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GYAAN AI — आपका स्मार्ट स्टडी पार्टनर</title>
+<style>
+:root{--bg:#f5f7ff;--card:#fff;--ink:#17213b;--muted:#66718c;--blue:#4f63e8;--purple:#8057d8;--line:#e7eaf4}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Devanagari",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.nav{max-width:1100px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:800;letter-spacing:.4px;color:var(--blue)}.logo span{color:var(--purple)}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:14px}
+main{max-width:1100px;margin:auto;padding:36px 22px}
+.hero{background:linear-gradient(120deg,#4f63e8,#8057d8);color:#fff;border-radius:24px;padding:38px;display:grid;grid-template-columns:1.4fr .8fr;gap:25px;align-items:center}
+.hero h1{font-size:clamp(30px,5vw,48px);margin:0 0 12px}.hero p{font-size:17px;line-height:1.6;opacity:.95}
+.hero .tag{display:inline-block;background:#ffffff25;padding:7px 12px;border-radius:20px;font-size:13px}
+.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 12px #20206055)}
+.btn{border:0;border-radius:12px;padding:12px 18px;background:#fff;color:var(--blue);font-weight:700;cursor:pointer}
+.section-title{margin:34px 0 15px;font-size:23px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 5px 20px #29365c08}
+.card .emoji{font-size:30px}.card h3{margin:12px 0 7px}.card p{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+.chatbox{height:210px;overflow:auto;background:#f8f9ff;border-radius:12px;padding:14px;margin:12px 0}
+.msg{padding:10px 12px;border-radius:12px;margin:7px 0;max-width:90%;font-size:14px;line-height:1.5}
+.bot{background:#e9edff}.user{background:#e8f7ed;margin-left:auto}
+.controls{display:flex;gap:9px}.controls input{flex:1;min-width:0;border:1px solid var(--line);border-radius:11px;padding:12px;font-size:14px}
+.controls button{background:var(--blue);color:#fff;border:0;border-radius:11px;padding:0 18px;font-weight:700;cursor:pointer}
+.quiz-options{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.quiz-options button{background:#f0f2ff;border:1px solid #dfe3ff;padding:10px 14px;border-radius:10px;cursor:pointer}
+footer{text-align:center;color:var(--muted);padding:28px;font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:26px}.hero-art{font-size:65px}.grid{grid-template-columns:1fr}nav a{margin-left:9px;font-size:12px}.nav{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">GYAAN <span>AI</span></div><nav><a href="#features">फीचर्स</a><a href="#study">AI से पूछें</a><a href="#quiz">क्विज़</a></nav></div></header>
+<main>
+<section class="hero">
+ <div><span class="tag">सीखना हुआ और आसान</span><h1>पढ़ाई में आपका<br>स्मार्ट साथी</h1><p>सवाल पूछें, मुश्किल विषय समझें और छोटे क्विज़ से अपनी तैयारी जाँचें — सब एक ही जगह।</p><button class="btn" onclick="document.querySelector('#study').scrollIntoView({behavior:'smooth'})">अभी शुरू करें →</button></div>
+ <div class="hero-art">📚🤖</div>
+</section>
+<h2 class="section-title" id="features">GYAAN AI पर क्या मिलेगा?</h2>
+<section class="grid">
+ <article class="card"><div class="emoji">💬</div><h3>AI स्टडी चैट</h3><p>अपने सवाल लिखें और आसान भाषा में समझने की कोशिश करें।</p></article>
+ <article class="card"><div class="emoji">📝</div><h3>ऑनलाइन क्विज़</h3><p>छोटे सवालों से अपनी जानकारी जाँचें और सीखते रहें।</p></article>
+ <article class="card"><div class="emoji">🌐</div><h3>हिंदी + English</h3><p>अपनी सुविधा के अनुसार हिंदी या अंग्रेज़ी में पढ़ें।</p></article>
+</section>
+<section class="panel" id="study"><h2>💬 AI स्टडी चैट</h2><p style="color:#66718c;font-size:14px">नीचे कोई पढ़ाई से जुड़ा सवाल लिखें। यह अभी डेमो चैट है।</p>
+<div class="chatbox" id="chat"><div class="msg bot">नमस्ते! मैं GYAAN AI का डेमो सहायक हूँ। आप क्या सीखना चाहते हैं?</div></div>
+<div class="controls"><input id="question" placeholder="जैसे: RAM और ROM में अंतर क्या है?" /><button onclick="sendQuestion()">भेजें</button></div>
+</section>
+<section class="panel" id="quiz"><h2>📝 आज का छोटा क्विज़</h2><p><b>कंप्यूटर में CPU का पूरा नाम क्या है?</b></p>
+<div class="quiz-options"><button onclick="check(this,false)">Central Program Unit</button><button onclick="check(this,true)">Central Processing Unit</button><button onclick="check(this,false)">Computer Personal Unit</button></div><p id="quiz-result" aria-live="polite" style="font-weight:700"></p>
+</section>
+</main>
+<footer>© 2026 GYAAN AI · सीखें, समझें और आगे बढ़ें</footer>
+<script>
+function sendQuestion(){
+ const input=document.getElementById('question'), chat=document.getElementById('chat'), q=input.value.trim();
+ if(!q)return;
+ const u=document.createElement('div');u.className='msg user';u.textContent=q;chat.appendChild(u);
+ const b=document.createElement('div');b.className='msg bot';b.textContent='यह अभी वेबसाइट का डेमो है। असली AI जवाब पाने के लिए सुरक्षित AI सेवा/API जोड़नी होगी। फिलहाल इस सवाल को अपनी नोटबुक में लिखें और शिक्षक या भरोसेमंद अध्ययन-स्रोत से जाँचें।';chat.appendChild(b);
+ input.value='';chat.scrollTop=chat.scrollHeight;
+}
+document.getElementById('question').addEventListener('keydown',e=>{if(e.key==='Enter')sendQuestion()});
+function check(btn,correct){
+ const out=document.getElementById('quiz-result');
+ out.textContent=correct?'बिल्कुल सही! 🎉 CPU का पूरा नाम Central Processing Unit है।':'अभी सही जवाब नहीं। सही उत्तर है: Central Processing Unit.';
+ out.style.color=correct?'#16834a':'#b45309';
+}
+</script>
+</body></html>
